@@ -28,15 +28,30 @@ video{width:100%;border-radius:15px;margin-top:8px}
 .dots{text-align:center;margin-top:10px}
 .dot{height:9px;width:9px;background:#DDD;display:inline-block;border-radius:50%;margin:0 4px}
 .dot.active{background:#B71C1C;width:22px;border-radius:10px}
-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
-th,td{border:1px solid #eee;padding:11px;text-align:center}
-th{background:#B71C1C;color:white}
-td:first-child{text-align:left;font-weight:600}
 .policy{background:#FFF8E1;border:1px solid #FFE082;padding:16px;border-radius:15px;margin-top:12px;line-height:1.9;font-size:14px}
 .policy b{color:#7A0C0C}
 .badge{display:inline-block;background:#FFF3CD;color:#5D4037;padding:7px 13px;border-radius:20px;font-weight:600;font-size:13px;margin:4px 4px 0 0;border:1px solid #FFE082}
 .note{background:#F9F9F9;padding:14px;border-radius:12px;margin-top:12px;font-size:13.5px;line-height:1.7;color:#555}
 .footer{text-align:center;padding:20px;color:#888;font-size:13px}
+.time-card{background:#FFF8E1;border:1px solid #FFE082;padding:13px 15px;border-radius:12px;margin-top:10px;display:flex;justify-content:space-between;align-items:center}
+.time-card b{color:#7A0C0C;font-size:14px}
+.time-card span{font-size:13.5px;color:#333;text-align:right}
+.price-card{background:#fff;border:1px solid #eee;border-radius:14px;padding:14px;margin-top:12px;box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+.price-card b{font-size:15px;color:#333}
+.price-row{display:flex;justify-content:space-between;margin-top:10px;font-size:14px}
+.price-row span:first-child{color:#777}
+.price-row span:last-child{font-weight:600;color:#B71C1C}
+.book-box{background:#FFB700;padding:18px;border-radius:20px;margin:15px}
+.book-box h2{color:#000;font-size:20px;margin-bottom:12px}
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.book-grid label{font-size:12px;font-weight:600;color:#333}
+.book-grid input,.book-grid select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-top:4px;font-size:14px;background:white}
+.book-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px}
+.book-3 label{font-size:12px;font-weight:600}
+.book-3 select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-top:4px;font-size:14px;background:white}
+.work{margin-top:12px;font-size:14px}
+.check-btn{background:#0071C2;color:white;width:100%;padding:15px;border:none;border-radius:12px;font-size:17px;font-weight:600;margin-top:14px;cursor:pointer}
+#priceResult{display:none;background:white;padding:16px;border-radius:14px;margin-top:14px;text-align:center;line-height:1.8}
 </style>
 </head>
 <body>
@@ -47,22 +62,54 @@ td:first-child{text-align:left;font-weight:600}
 <p>Padharo Mhare Desh! 🙏 | Royal Rajasthani Hospitality</p>
 </div>
 
+<div class="book-box">
+<h2>Choose dates to see prices</h2>
+<div class="book-grid">
+<div><label>Check-in date</label><input type="date" id="checkin"></div>
+<div><label>Check-out date</label><input type="date" id="checkout"></div>
+</div>
+<div class="book-3">
+<div><label>Adults</label>
+<select id="adults">
+<option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option>
+</select></div>
+<div><label>Children</label>
+<select id="children">
+<option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+</select></div>
+<div><label>Rooms</label>
+<select id="rooms">
+<option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option>
+</select></div>
+</div>
+<div class="work">
+Are you travelling for work?<br>
+<label><input type="radio" name="work" value="Yes"> Yes</label> &nbsp;&nbsp;
+<label><input type="radio" name="work" value="No" checked> No</label>
+</div>
+<button class="check-btn" onclick="checkPrice()">Check availability</button>
+<div id="priceResult">
+<b style="font-size:18px;color:#B71C1C" id="priceText"></b><br>
+<span id="detailText" style="font-size:13px;color:#555"></span><br>
+<a id="waLink" class="btn" href="#" target="_blank">💬 Book on WhatsApp</a>
+</div>
+</div>
+
 <div class="box">
 <h2>🏨 Gallery</h2>
 <p class="sub">Experience the Royal Charm of Udaipur</p>
 <div class="slider">
-<img class="slide active" src="photo1.jpg.jpg">
-<img class="slide" src="photo2.jpg.jpg">
-<img class="slide" src="photo3.jpg.jpg">
-<img class="slide" src="photo4.jpg.jpg">
-<img class="slide" src="photo5.jpg.jpg">
-<img class="slide" src="photo6.jpg.jpg">
-<img class="slide"  src="photo7.jpg.jpg">
+<img class="slide active" src="photo1.jpg">
+<img class="slide" src="photo2.jpg">
+<img class="slide" src="photo3.jpg">
+<img class="slide" src="photo4.jpg">
+<img class="slide" src="photo5.jpg">
+<img class="slide" src="photo6.jpg">
+<img class="slide" src="photo7.jpg">
 <button class="prev" onclick="move(-1)">❮</button>
 <button class="next" onclick="move(1)">❯</button>
 </div>
 <div class="dots" id="dots"></div>
-<p style="text-align:center;color:#888;margin-top:8px;font-size:13px">Swipe to Explore</p>
 </div>
 
 <div class="box">
@@ -75,45 +122,41 @@ td:first-child{text-align:left;font-weight:600}
 <span class="badge">👨‍👩‍👧‍👦 Up to 5 Guests</span>
 </div>
 <p style="margin-top:12px"><b>Check-In Time:</b> 08:00 AM<br><b>Check-Out Time:</b> 12:00 PM (Noon)</p>
-<p style="margin-top:8px;color:#555;font-size:14px">All rooms are equipped with AC, Free WiFi & LED TV for your comfort.</p>
 </div>
 
 <div class="box">
 <h2>🕒 Stay Duration & Timings</h2>
 <p class="sub">Please refer to Check-In & Check-Out timings for your stay</p>
-<table>
-<tr><th>Stay Plan</th><th>Check-In</th><th>Check-Out</th></tr>
-<tr><td>Half Day</td><td>08:00 AM</td><td>12:00 PM - Same Day</td></tr>
-<tr><td>Full Day</td><td>08:00 AM</td><td>08:00 PM - Same Day</td></tr>
-<tr><td>1 Night / 1 Day</td><td>Day 1 - 08:00 AM</td><td>Day 2 - 12:00 PM</td></tr>
-<tr><td>2 Nights / 3 Days</td><td>Day 1 - 08:00 AM</td><td>Day 3 - 12:00 PM</td></tr>
-<tr><td>3 Nights / 4 Days</td><td>Day 1 - 08:00 AM</td><td>Day 4 - 12:00 PM</td></tr>
-<tr><td>4 Nights / 5 Days</td><td>Day 1 - 08:00 AM</td><td>Day 5 - 12:00 PM</td></tr>
-<tr><td>1 Week (7 Nights)</td><td>Day 1 - 08:00 AM</td><td>Day 8 - 12:00 PM</td></tr>
-<tr><td>7+ Days / Long Stay</td><td>Day 1 - 08:00 AM</td><td>Last Day - 12:00 PM</td></tr>
-</table>
+<div style="background:#FFF8E1;padding:14px;border-radius:12px;margin-top:10px;line-height:2;font-size:14px">
+<b>✅ Check-In Time:</b> 08:00 AM<br>
+<b>✅ Check-Out Time:</b> 12:00 PM (Noon)
+</div>
+<div class="time-card"><b>Half Day</b><span>08:00 AM - 12:00 PM<br>Same Day</span></div>
+<div class="time-card"><b>Full Day</b><span>08:00 AM - 08:00 PM<br>Same Day</span></div>
+<div class="time-card"><b>1 Night / 1 Day</b><span>Day 1 - 08:00 AM<br>to Day 2 - 12:00 PM</span></div>
+<div class="time-card"><b>2 Nights / 3 Days</b><span>Day 1 - 08:00 AM<br>to Day 3 - 12:00 PM</span></div>
+<div class="time-card"><b>3 Nights / 4 Days</b><span>Day 1 - 08:00 AM<br>to Day 4 - 12:00 PM</span></div>
+<div class="time-card"><b>4 Nights / 5 Days</b><span>Day 1 - 08:00 AM<br>to Day 5 - 12:00 PM</span></div>
+<div class="time-card"><b>1 Week (7 Nights)</b><span>Day 1 - 08:00 AM<br>to Day 8 - 12:00 PM</span></div>
+<div class="time-card"><b>7+ Days / Long Stay</b><span>Day 1 - 08:00 AM<br>to Last Day - 12:00 PM</span></div>
 </div>
 
 <div class="box">
 <h2>💰 Tariff - Deluxe Family Room (Up to 5 Guests)</h2>
 <p class="sub">All prices are for the full room, inclusive of stay for up to 5 guests</p>
-<table>
-<tr><th>Stay Plan</th><th>Weekday<br>Mon - Fri</th><th>Weekend<br>Sat - Sun</th></tr>
-<tr><td>Half Day</td><td>₹2,200</td><td>₹2,800</td></tr>
-<tr><td>Full Day</td><td>₹3,200</td><td>₹4,000</td></tr>
-<tr><td>1 Night</td><td>₹4,000</td><td>₹5,000</td></tr>
-<tr><td>2 Nights</td><td>₹7,500</td><td>₹9,500</td></tr>
-<tr><td>3 Nights</td><td>₹11,000</td><td>₹14,000</td></tr>
-<tr><td>4 Nights</td><td>₹14,500</td><td>₹18,500</td></tr>
-<tr><td>1 Week (7 Nights)</td><td>₹24,000</td><td>₹30,000</td></tr>
-<tr><td>7+ Days</td><td colspan="2">Per Night Tariff x No. of Days - 10% Discount</td></tr>
-</table>
+<div class="price-card"><b>Half Day</b><div class="price-row"><span>Weekday (Mon - Fri)</span><span>₹2,200</span></div><div class="price-row"><span>Weekend (Sat - Sun)</span><span>₹2,800</span></div></div>
+<div class="price-card"><b>Full Day</b><div class="price-row"><span>Weekday (Mon - Fri)</span><span>₹3,200</span></div><div class="price-row"><span>Weekend (Sat - Sun)</span><span>₹4,000</span></div></div>
+<div class="price-card"><b>1 Night</b><div class="price-row"><span>Weekday (Mon - Fri)</span><span>₹4,000</span></div><div class="price-row"><span>Weekend (Sat - Sun)</span><span>₹5,000</span></div></div>
+<div class="price-card"><b>2 Nights</b><div class="price-row"><span>Weekday (Mon - Fri)</span><span>₹7,500</span></div><div class="price-row"><span>Weekend (Sat - Sun)</span><span>₹9,500</span></div></div>
+<div class="price-card"><b>3 Nights</b><div class="price-row"><span>Weekday (Mon - Fri)</span><span>₹11,000</span></div><div class="price-row"><span>Weekend (Sat - Sun)</span><span>₹14,000</span></div></div>
+<div class="price-card"><b>4 Nights</b><div class="price-row"><span>Weekday (Mon - Fri)</span><span>₹14,500</span></div><div class="price-row"><span>Weekend (Sat - Sun)</span><span>₹18,500</span></div></div>
+<div class="price-card"><b>1 Week (7 Nights)</b><div class="price-row"><span>Weekday (Mon - Fri)</span><span>₹24,000</span></div><div class="price-row"><span>Weekend (Sat - Sun)</span><span>₹30,000</span></div></div>
+<div class="price-card"><b>7+ Days</b><div class="price-row"><span>Per Night x Days</span><span>- 10% Discount</span></div></div>
 <div class="note"><b>Example:</b><br>3 Nights (Weekday) = ₹11,000<br>10 Days Stay = 10 x ₹4,000 = ₹40,000 - 10% = <b>₹36,000</b></div>
 </div>
 
 <div class="box">
 <h2>⏰ Late Check-Out & Extension Policy</h2>
-<p class="sub">To ensure a smooth experience for all our guests, kindly note our policy</p>
 <div class="policy">
 <b>Standard Check-Out Time is 12:00 PM (Noon).</b><br><br>
 <b>12:00 PM - 02:00 PM</b> - Late Check-Out Fee: ₹500<br>
@@ -141,7 +184,7 @@ td:first-child{text-align:left;font-weight:600}
 
 <div class="box">
 <h2>🎥 Hotel Video</h2>
-<video controls src="hotel-video.mp4.mp4"></video>
+<video controls src="hotel-video.mp4"></video>
 </div>
 
 <div class="box">
@@ -158,22 +201,4 @@ let dotsBox = document.getElementById('dots');
 all.forEach((_, i) => {
   let d = document.createElement('span');
   d.className = 'dot' + (i === 0 ? ' active' : '');
-  d.onclick = () => { index = i; show(); };
-  dotsBox.appendChild(d);
-});
-function show() {
-  all.forEach(s => s.classList.remove('active'));
-  all[index].classList.add('active');
-  document.querySelectorAll('.dot').forEach((d, i) => {
-    d.classList.toggle('active', i === index);
-  });
-}
-function move(n) {
-  index = (index + n + all.length) % all.length;
-  show();
-}
-setInterval(() => { move(1); }, 3000);
-</script>
-
-</body>
-</html>
+ 
